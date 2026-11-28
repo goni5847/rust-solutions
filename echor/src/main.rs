@@ -19,5 +19,18 @@ fn main() {
         )
         .get_matches();
 
-    println!("{:#?}", matches)
+    let omit_newline = matches.get_flag("omit_newline");
+
+    let ending = if omit_newline { "" } else { "\n" };
+
+    //let mut ending = "\n";
+    //if omit_newline {
+    //    ending = "";
+    //}
+
+    let text: Vec<String> = matches.get_many("text").unwrap().cloned().collect();
+
+    let text = text.join(" ");
+
+    print!("{text}{ending}");
 }
